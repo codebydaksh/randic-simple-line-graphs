@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks,pdfauthor={codebydaksh},pdftitle={A Counterexample to the Quarter-Order Randic Bound for Simple Line Graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Counterexample to the Quarter-Order Randi\'c Bound for Simple Line Graphs}
+\author{codebydaksh}
+\date{4 December 2026 \\ \small Preliminary research note, v1.0.0 --- human review pending}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a connected simple bipartite graph $F$ for which the Randi\'c index of its line graph satisfies $R(L(F))/|E(F)|=2683/10752<1/4$. This answers the second question of Problem 3.5 in Ili\'c (arXiv:2612.04870v1) negatively. The construction adapts his multigraph examples by replacing parallel edges with a complete bipartite core. We also obtain infinitely many such counterexamples and recover his asymptotic upper bound $\sqrt{3}-3/2$ within the more restrictive class of simple bipartite roots. The proof is elementary and does not require a graph census.
+\end{abstract}
+\section{Introduction}
+For a finite simple graph $X$ without isolated vertices, write
+\[R(X)=\sum_{uv\in E(X)}\frac{1}{\sqrt{d_X(u)d_X(v)}}.\]
+Zhang and Wu \cite{zw} conjectured a quarter-order lower bound for connected claw-free graphs. Ili\'c \cite{ilic} disproved that conjecture by constructing line graphs of multigraphs. His Remark 3.4(a) explains why those examples do not settle the corresponding restriction to simple roots; the second question of Problem 3.5 asks whether $R(L(F))>|E(F)|/4$ for every connected simple graph $F$ with at least two edges. We answer that question in the negative. We do not determine the infimum in the first question.
+\section{Construction and exact formula}
+For positive integers $k,s,r$, form $F=F(k,s,r)$ from $K_{k,s}$ with parts $A,B$ of sizes $k,s$. At every vertex $v\in B$ attach $r$ length-two paths $v-y-z$, using distinct new vertices for all paths. The graph is simple and connected; the bipartition is $A\cup\{y\}$ and $B\cup\{z\}$. This construction directly adapts Construction 3.1 and Remark 3.4(a) of \cite{ilic}: the $k$ parallel edges to each intermediate vertex are replaced by edges from $k$ distinct hub vertices.
+
+The degrees of the four root vertex types are $s,k+r,2,1$. Put $t=sk$ and $m=|E(F)|=s(k+2r)$. Since the degree in $L(F)$ of a vertex corresponding to $uv\in E(F)$ is $d_F(u)+d_F(v)-2$, the three classes of line-graph vertices have the following multiplicities and degrees:
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Class & Multiplicity & Degree \\\midrule
+Core & $t$ & $a=s+k+r-2$ \\
+Inner arm & $sr$ & $b=k+r$ \\
+Outer arm & $sr$ & $1$ \\\bottomrule
+\end{tabular}
+\end{center}
+Distinct edges of a simple graph share at most one endpoint. Counting their unordered adjacent pairs at that endpoint gives the complete list of edge classes of $L(F)$:
+\begin{center}
+\begin{tabular}{lr}\toprule
+Classes & Number of pairs \\\midrule
+Core--core & $k\binom{s}{2}+s\binom{k}{2}$ \\
+Inner--inner & $s\binom{r}{2}$ \\
+Core--inner & $skr$ \\
+Inner--outer & $sr$ \\\bottomrule
+\end{tabular}
+\end{center}
+Thus the Randi\'c sum, divided by $t$, is exactly
+\begin{equation}\label{eq:formula}
+\frac{R(L(F))}{t}=\frac{s+k-2}{2a}+\frac{r(r-1)}{2kb}
++\frac{r}{\sqrt{ab}}+\frac{r}{k\sqrt b}.
+\end{equation}
+\section{Counterexample and infinite family}
+\begin{theorem}
+There is a connected simple bipartite graph $F$ with\[\frac{R(L(F))}{|E(F)|}=\frac{2683}{10752}<\frac14.\]Moreover infinitely many such graphs have ratio strictly below $1/4$.
+\end{theorem}
+\begin{proof}
+Set $r=3k$ and $s=k^2-4k+2$. For $k\ge546$ these parameters are positive and $a=k^2$, $b=4k$, $m=7t$. Equation \eqref{eq:formula} becomes
+\begin{equation}\label{eq:family}
+\frac{R(L(F))}{t}=\frac{13}{8}+\frac{3}{\sqrt k}-\frac{15}{8k}.
+\end{equation}
+For the ratio to be below $1/4$, it suffices and is necessary that $24\sqrt k<k+15$. Both sides are positive, so squaring reduces this to
+\[k^2-546k+225=k(k-546)+225>0,\]
+which holds for all integers $k\ge546$. The root orders are unbounded, giving infinitely many counterexamples.
+
+For a fully rational witness take $k=576$, $s=329474$, $r=1728$. Then $a=576^2$ and $b=48^2$, and the four terms of \eqref{eq:formula} are
+\[\frac12-\frac1{384},\qquad \frac98-\frac1{1536},\qquad \frac1{16},\qquad \frac1{16}.\]
+Their sum is $2683/1536$. Dividing by $m/t=7$ gives
+\[\boxed{\frac{R(L(F))}{m}=\frac{2683}{10752}=\frac14-\frac5{10752}.}\]
+\end{proof}
+The witness has $1{,}138{,}992{,}194$ root vertices and $1{,}328{,}439{,}168$ root edges. These counts specify the graph without constructing it in memory. No minimality claim is made.
+\clearpage\section{Asymptotic extension and scope}
+The family in \eqref{eq:family} has normalized ratio tending to $13/56$. More generally, fix $c>0$ and take $r=\lceil ck\rceil$, $s=k^2$. As $k\to\infty$, $a/k^2\to1$, $b/k\to1+c$, $r/k\to c$. In \eqref{eq:formula}, the first two terms tend to $1/2$ and $c^2/(2(1+c))$, respectively, while the last two tend to zero. Since $m/t\to1+2c$,
+\[\lim_{k\to\infty}\frac{R(L(F))}{m}=f(c)=\frac{c^2+c+1}{2(c+1)(2c+1)}.\]
+This is less than $1/4$ exactly when $c>1$. The derivative has the sign of $c^2-2c-2$, so the minimum occurs at $c=1+\sqrt3$, with value $\sqrt3-3/2$. Consequently,
+\[\inf_{\substack{F\text{ connected, simple, bipartite}\\ |E(F)|\ge2}}\frac{R(L(F))}{|E(F)|}\le\sqrt3-\frac32.\]
+The constant is already present in Ili\'c's Remark 3.4(b) for claw-free graphs; our contribution here is its realization as a limit using simple bipartite roots, not an improved constant or a matching lower bound. The root graphs of the exhibited family contain cycles and leaves, so neither the tree theorem of \cite{zw} nor the minimum-degree-two theorem of \cite{ilic} applies. The root-order-normalized conjecture of Zhang and Wu is not refuted by the exhibited rational witness. Since the modified Randi\'c and harmonic indices are bounded above by the Randi\'c index, the same witnesses also violate their analogous quarter-order bounds on simple line graphs.
+\paragraph{Reproducibility and disclosure.} The proof uses integer counting and exact arithmetic. The accompanying standard-library Python script checks the rational witness and small explicit incidence counts; no census is needed. ChatGPT assisted in developing the construction, proof, verification and manuscript; Claude independently reviewed the proof and supplied additional checks and the sharper family threshold. This is a preliminary AI-assisted research note, not a peer-reviewed publication. Human review and comprehensive priority verification are pending; no claim of first discovery is made.
+\begin{thebibliography}{9}
+\bibitem{ilic} A. Ili\'c, \emph{A sharp lower bound for line graphs and counterexamples to two claw-free Randi\'c conjectures}, arXiv:2612.04870v1 (2026), especially Construction 3.1, Remark 3.4 and Problem 3.5. \url{https://arxiv.org/abs/2612.04870v1}.
+\bibitem{zw} J. Zhang and B. Wu, \emph{Randi\'c Index of a Line Graph}, Axioms \textbf{11}(5), 210 (2022). \url{https://doi.org/10.3390/axioms11050210}.
+\end{thebibliography}
+\end{document}
