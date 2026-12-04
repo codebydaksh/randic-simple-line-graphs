@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please credit codebydaksh, cite the preprint, and link to the research repository."
+authors:
+  - name: "codebydaksh"
+title: "The sharp constant 2/9 for Randić-type indices of claw-free graphs"
+version: "0.2"
+date-released: 2026-12-04
+doi: 10.5281/zenodo.24841398
+repository-code: https://github.com/codebydaksh/randic-simple-line-graphs
+url: https://zenodo.org/records/24841398
+preferred-citation:
+  type: generic
+  authors:
+    - name: "codebydaksh"
+  title: "The sharp constant 2/9 for Randić-type indices of claw-free graphs"
+  version: "0.2"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24841398
