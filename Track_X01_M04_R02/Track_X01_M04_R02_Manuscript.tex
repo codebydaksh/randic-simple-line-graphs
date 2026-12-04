@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={codebydaksh}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The Sharp Randi\'c Bound for Connected Claw-Free Graphs}
+\author{codebydaksh}
+\date{4 December 2026\\ \small Track X01 M04 R02 --- preliminary research note, human review pending}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every finite connected simple claw-free graph $G$ of order $n\ge2$ satisfies $R'(G)>2n/9$, where $R'$ is the modified Randi\'c index. A weighted closed-neighbourhood argument accounts for leaves and their support vertices exactly. Together with a layered bipartite line-graph construction, this establishes that the infimum of each of the modified Randi\'c, harmonic and ordinary Randi\'c indices divided by order is $2/9$, and none is attained. This answers the first question of Problem 3.5 of Ili\'c (arXiv:2612.04870v1). The lower bound does not assume any clique cover or depend on computation.
+\end{abstract}
+\section{Introduction}
+For a finite simple graph $G$ without isolated vertices write
+\[
+ R'(G)=\sum_{xy\in E(G)}\frac1{\max(d(x),d(y))},\quad
+ H(G)=\sum_{xy\in E(G)}\frac2{d(x)+d(y)},\quad
+ R(G)=\sum_{xy\in E(G)}\frac1{\sqrt{d(x)d(y)}}.
+\]
+Here $d(x)=d_G(x)$. The pointwise inequalities
+$1/\max(a,b)\le 2/(a+b)\le 1/\sqrt{ab}$ for positive $a,b$ give $R'\le H\le R$.
+Zhang and Wu \cite{zw} and Wang, Wu and Wang \cite{www} proposed quarter-order lower bounds for connected claw-free graphs. Ili\'c \cite{ilic} disproved the Randi\'c bound and obtained the upper bound $\sqrt3-3/2$ on the infimum in Problem 3.5(1). Phal \cite{phal} subsequently gave a public claim of the sharp $2/9$ bound for the Krausz two-clique-cover class and an overlapping layered construction, leaving the unrestricted claw-free lower bound open. Our main contribution is the following unrestricted elementary argument.
+\begin{theorem}\label{thm:lower}
+Every finite connected simple claw-free graph $G$ of order $n\ge2$ satisfies $R'(G)>2n/9$.
+\end{theorem}
+\section{A weighted neighbourhood inequality}
+\begin{lemma}\label{lem:mantel}
+If a finite graph $J$ has independence number at most two, and its vertices have nonnegative weights $w_x$ with total $p$, then
+\[
+ \sum_{xy\in E(J)}w_xw_y\ \ge\ \frac{p^2}{4}-\frac12\sum_x w_x^2 .
+\]
+\end{lemma}
+\begin{proof}
+The complement of $J$ is triangle-free. If two positive-weight vertices are nonadjacent in the complement, fix their total weight and move it all to the vertex with larger weighted neighbour sum in the complement. The edge-product sum cannot decrease, since it is linear in the split of their weight. Repeating shrinks the positive support to a clique of size at most two. There the edge-product sum is at most $p^2/4$ by AM--GM. The empty support also satisfies this bound. Subtracting from the total unordered-pair product sum $(p^2-\sum_x w_x^2)/2$ proves the lemma.
+\end{proof}
+\section{Proof of the unrestricted lower bound}
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+For $n=2,3$ the connected simple graphs are $K_2,P_3,K_3$, with modified indices $1,1,3/2$ respectively, so the inequality holds. Assume $n\ge4$. Let $L$ be the leaves, $S$ their neighbours (support vertices), and $K=G-L$. No two leaves are adjacent, so $S\cap L=\varnothing$. A vertex with two leaf neighbours and any other neighbour is the centre of a claw; if it has no other neighbour, connectedness forces $G=P_3$. Hence each support has exactly one leaf and $\ell=|L|=|S|$. Put $h=n-\ell$ and $O=V(K)\setminus S$.
+
+Each nonleaf loses at most one neighbour, so $K$ has no isolated vertices. For $s\in S$, any two nonadjacent neighbours in $K$ would form a claw together with its leaf; thus $N_K[s]$ induces a clique. For $o\in O$, $N_K(o)=N_G(o)$, and its induced graph has independence number at most two.
+
+For each $x\in V(K)$ set $b_x=d_K(x)+1$ and $w_x=1/b_x$. Then $b_s=d_G(s)$ for $s\in S$ and $b_o=d_G(o)+1\ge3$ for $o\in O$. For $v\in V(K)$ put
+\[
+ p_v=\sum_{x\in N_K[v]}w_x,\quad
+ D_v=\sum_{x\in N_K[v]}w_x^2,\quad
+ E_v=\sum_{xy\in E(K[N_K[v]])}w_xw_y .
+\]
+By symmetry of closed-neighbourhood membership, each $x$ belongs to $b_x$ such neighbourhoods. Therefore
+\begin{equation}\label{eq:double}
+ \sum_v p_v=h,\qquad \sum_v D_v=\sum_x w_x.
+\end{equation}
+An edge $xy$ of $K$ occurs in exactly $|N_K[x]\cap N_K[y]|$ of the $E_v$ sums (including $v=x,y$). Its accumulated charge is at most
+\[
+ \frac{\min(b_x,b_y)}{b_x b_y}
+ =\frac1{\max(b_x,b_y)}\le\frac1{\max(d_G(x),d_G(y))}.
+\]
+A leaf edge with support $s$ contributes exactly $w_s$. Summing gives
+\begin{equation}\label{eq:budget}
+ R'(G)\ge\sum_{v\in V(K)}E_v+\sum_{s\in S}w_s .
+\end{equation}
+If $\ell=0$, this inequality is strict because $b_x=d_G(x)+1$ for every vertex and there is an edge.
+
+For each support, the clique identity and a completed square yield
+\begin{equation}\label{eq:support}
+ E_s=\frac{p_s^2-D_s}{2}
+ =\frac23p_s-\frac29-\frac{D_s}{2}
+   +\frac12(p_s-2/3)^2.
+\end{equation}
+For $o\in O$, all missing pairs in $N_K[o]$ lie in its open neighbourhood of total weight $p_o-w_o$. The triangle-free complement estimate in Lemma~\ref{lem:mantel} bounds their weight by $(p_o-w_o)^2/4$. Hence
+\begin{align}
+ E_o&\ge\frac{p_o^2-D_o}{2}-\frac{(p_o-w_o)^2}{4}\notag\\
+ &=\frac{(p_o+w_o)^2}{4}-\frac{w_o^2+D_o}{2}\notag\\
+ &=\frac23(p_o+w_o)-\frac49-\frac{w_o^2+D_o}{2}
+       +\frac14(p_o+w_o-4/3)^2.\label{eq:ordinary}
+\end{align}
+Summing \eqref{eq:support} and \eqref{eq:ordinary}, then using \eqref{eq:double} and \eqref{eq:budget}, gives
+\begin{align}
+ R'(G)\ge{}&\frac{2n}{9}+\frac12\sum_{s\in S}w_s+
+ \sum_{o\in O}\frac{w_o(1-3w_o)}6\notag\\
+ &+\frac12\sum_{s\in S}(p_s-2/3)^2
+ +\frac14\sum_{o\in O}(p_o+w_o-4/3)^2.\label{eq:main}
+\end{align}
+Indeed, the constant and total-$p$ terms are $2h/3-2\ell/9-4(h-\ell)/9=2(h+\ell)/9=2n/9$. All other terms in \eqref{eq:main} are nonnegative since $0<w_o\le1/3$. When $\ell>0$ the support sum is positive; when $\ell=0$ the charge inequality is strict. This completes the proof.
+\end{proof}
+\section{Sharpness and non-attainment}
+For completeness we give the layered construction developed in Track X01 M02, which overlaps Phal's publicly claimed cascade \cite{phal}; we claim no priority for the cascade or the restricted line-graph theorem.
+
+Fix integers $M\ge2$, $L\ge1$. Take a rooted tree of groups at levels $0,\ldots,L$, with each group at level $i$ having $q_i=M^{L+1-i}$ distinct vertices. There are no edges within a group. The root group has $M^2$ child groups; every group at levels $1,\ldots,L-1$ has $2M^2$ child groups. Join parent and child groups by complete bipartite graphs. At each vertex of level $L$ attach $2M^2$ internally disjoint paths of length two using new vertices. The resulting $F=F_{M,L}$ is finite, connected, simple and bipartite.
+
+The root vertices have degree $D_0=M^{L+2}$. At level $i\ge1$, a vertex has $p_i=q_{i-1}=M^{L+2-i}$ incoming edges and $2p_i$ outgoing edges (including inner-arm edges at level $L$), so $D_i=3p_i$. Arm middles and ends have degrees $2$ and $1$.
+Let $e_i$ count the edges from level $i$ to level $i+1$ for $i<L$, with $e_L$ the inner-arm count and $e_{L+1}$ the outer-arm count. Then $e_0=M^{2L+3}$, $e_i=2^i e_0$ for $i\le L$, and $e_{L+1}=e_L$. Thus $m=|E(F)|=e_0(3\cdot 2^L-1)$.
+The corresponding line-graph degrees are $a_i=D_i+D_{i+1}-2$ for $i<L$, $a_L=D_L$, and $a_{L+1}=1$.
+
+Every unordered adjacent pair of distinct root edges has a unique shared endpoint. At the root there are $q_0\binom{D_0}{2}$ pairs. At level $i\ge1$ there are $N_i=e_{i-1}/p_i$ vertices; each contributes $\binom{p_i}{2}$ incoming pairs, $\binom{2p_i}{2}$ outgoing pairs and $2p_i^2$ mixed pairs. Arm middles contribute $e_L$ pairs and leaves none. Thus
+\begin{align*}
+\frac{R(L(F))}{e_0}
+={}&\frac{D_0-1}{2a_0}+\frac{2^L}{\sqrt{a_L}}\\
+&+\sum_{i=1}^L\left[
+\frac{2^{i-1}(p_i-1)}{2a_{i-1}}
++\frac{2^i(2p_i-1)}{2a_i}
++\frac{2^ip_i}{\sqrt{a_{i-1}a_i}}\right].
+\end{align*}
+For fixed $L$ as $M\to\infty$, $a_0/D_0\to1$, $a_i/p_i\to3$ for $i\ge1$, $a_{i-1}/p_i\to\infty$, and $p_i\to\infty$. The root term tends to $1/2$, the incoming, mixed and arm terms tend to zero, and the outgoing terms tend to $2^i/3$. Consequently
+\[
+ \lim_{M\to\infty}\frac{R(L(F_{M,L}))}{m}
+ =\frac{4\cdot 2^L-1}{6(3\cdot 2^L-1)}
+ =\frac29+\frac1{18(3\cdot 2^L-1)} .
+\]
+Every line graph here is connected and claw-free. Taking $L\to\infty$ after the fixed-$L$ limit proves the upper bound $2/9$ on the infimum; equivalently, choose $L$ first and then $M$ for any desired error. No interchange of limits is needed.
+Together with Theorem~\ref{thm:lower} and $R'\le H\le R$, this gives:
+\begin{theorem}
+On the class of finite connected simple claw-free graphs of order $n\ge2$,
+\[
+ \inf \frac{R'(G)}n=\inf \frac{H(G)}n=\inf \frac{R(G)}n=\frac29 .
+\]
+None of the three infima is attained. The same infima hold on line graphs of connected simple bipartite roots with at least two edges.
+\end{theorem}
+The first question of Ili\'c's Problem 3.5 is therefore answered. The second question was addressed in the earlier Track X01 M01 note \cite{m01}.
+\section*{Reproducibility, attribution and status}
+The proofs are analytic. Supplemental exact-rational checks reproduce the closed-neighbourhood inequalities on labelled graphs of order at most six and targeted structured graphs; they are not premises. ChatGPT assisted with the proof, construction, code and drafting; Claude independently re-derived and reviewed the argument and checked additional examples. This is a preliminary AI-assisted research note pending human review. Priority searches are incomplete, and no claim of first discovery is made. Phal's restricted result and overlapping cascade are explicitly credited; the unrestricted argument does not use his theorem.
+\begin{thebibliography}{9}
+\bibitem{zw} J. Zhang and B. Wu, \emph{Randi\'c Index of a Line Graph}, Axioms 11(5), 210 (2022). \url{https://doi.org/10.3390/axioms11050210}.
+\bibitem{www} Wang, Wu and Wang, \emph{Harmonic index of a line graph}, Discrete Applied Mathematics 325 (2023), Conjecture 1.2. \url{https://www.sciencedirect.com/science/article/abs/pii/S0166218X22004127}.
+\bibitem{ilic} A. Ili\'c, \emph{A sharp lower bound for line graphs and counterexamples to two claw-free Randi\'c conjectures}, arXiv:2612.04870v1 (2026), Problem 3.5 and Remark 3.4. \url{https://arxiv.org/abs/2612.04870v1}.
+\bibitem{phal} S. M. Phal (with Gemini assistance), \emph{The Sharp 2/9 Randic Bound for Line Graphs and Simple Bipartite Counterexamples to the 1/4 Problem}, public manuscript and Lean source (2026). \url{https://github.com/shubhamphal/arxiv-2612-04870}, initial commit \texttt{1881a99682829c52c6f16c0d42f57b8ae193cf50}. Lean build not independently replayed.
+\bibitem{m01} codebydaksh, \emph{A Counterexample to the Quarter-Order Randi\'c Bound for Simple Line Graphs}, preliminary note v1.0.0 (2026). \url{https://github.com/codebydaksh/randic-simple-line-graphs}.
+\end{thebibliography}
+\end{document}
