@@ -23,3 +23,7 @@ Suggested citation: codebydaksh (2026), *A Counterexample to the Quarter-Order R
 ## Follow-up: Track X01 M04 R02 (4 December 2026)
 
 [The Sharp Randić Bound for Connected Claw-Free Graphs](Track_X01_M04_R02/Track_X01_M04_R02_README.md) gives the unrestricted strict bound R′(G) > 2|V(G)|/9 and exact infima 2/9 for all three indices, addressing Problem 3.5(1). Preliminary AI-reviewed research note; human review and comprehensive priority clearance pending. The M01 manuscript and reproducibility files are unchanged.
+
+## Consolidated preprint v0.2
+
+[The sharp constant 2/9 for Randić-type indices of claw-free graphs](Track_X01_Preprint_v0.2/Track_X01_Preprint_v0.2_README.md) combines the two research notes in one preliminary preprint, with source, exact certificates, verification log and checksum manifest. Human review and comprehensive priority clearance remain pending. The M01 and M04 manuscript sources and verification files are preserved. The original M01 checksum manifest describes the original release snapshot, before the root README was extended.
