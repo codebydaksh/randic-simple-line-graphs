@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks,pdfauthor={codebydaksh},pdftitle={The sharp constant 2/9 for Randic-type indices of claw-free graphs}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Rp}{R'}
+
+\title{The sharp constant $2/9$ for Randi\'c-type indices of claw-free graphs}
+\author{codebydaksh}
+\date{4 December 2026\\[2pt]
+\small Preliminary preprint v0.2 --- human review pending; not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a graph $G$ without isolated vertices let $R(G)$, $H(G)$ and $\Rp(G)$ denote its Randi\'c, harmonic and modified Randi\'c indices. Ili\'c (arXiv:2612.04870) disproved the conjecture of Zhang and Wu that $R(G)>|V(G)|/4$ for every connected claw-free graph, showed that $\inf R(G)/|V(G)|\le\sqrt3-3/2$ on this class, and asked for the infimum (Problem~3.5). We prove that every connected claw-free graph $G$ of order $n\ge2$ satisfies
+\[
+\Rp(G)>\tfrac29\,n ,
+\]
+and hence $H(G)>2n/9$ and $R(G)>2n/9$. Combined with a multi-level cascade of line graphs of simple bipartite graphs, this shows that the infimum of each of $R/n$, $H/n$ and $\Rp/n$ over connected claw-free graphs is exactly $2/9$ and is not attained. The proof is a short double count over closed neighbourhoods together with the weighted Mantel inequality; it needs no structure theory for claw-free graphs. We also record a negative answer to the second question of Problem~3.5 (whether $R(L(F))>|E(F)|/4$ for every connected simple graph $F$), an alternative proof of the sharp bound on line graphs of simple graphs, and the relation of these results to independent concurrent work.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite and simple unless stated otherwise. For a graph $X$ without isolated vertices, with degrees $d(\cdot)=d_X(\cdot)$, put
+\begin{align*}
+R(X)&=\sum_{uv\in E(X)}\frac{1}{\sqrt{d(u)d(v)}}, &
+H(X)&=\sum_{uv\in E(X)}\frac{2}{d(u)+d(v)},\\
+\Rp(X)&=\sum_{uv\in E(X)}\frac{1}{\max\{d(u),d(v)\}}.
+\end{align*}
+Since $1/\max\{a,b\}\le 2/(a+b)\le 1/\sqrt{ab}$ for $a,b>0$,
+\begin{equation}\label{eq:chain}
+\Rp(X)\le H(X)\le R(X).
+\end{equation}
+The index $\Rp$ was introduced by Dvo\v{r}\'ak, Lidick\'y and \v{S}krekovski~\cite{dls}. A graph is \emph{claw-free} if it has no induced $K_{1,3}$; every line graph is claw-free.
+
+Zhang and Wu~\cite{zw} conjectured that $R(G)>|V(G)|/4$ for every connected claw-free graph $G$ of order at least~2, together with a stronger bound of the same kind; Wang, Wu and Wang~\cite{www} proposed the analogous harmonic bound $H(G)>|V(G)|/4$. Ili\'c~\cite{ilic} disproved the Randi\'c conjectures (and, via~\eqref{eq:chain}, the harmonic one) using line graphs of multigraphs whose ratio $R/|V|$ tends to values below $1/4$, including the bound $\sqrt3-3/2\approx0.2321$ obtained from his family, and posed:
+
+\begin{problem}[{\cite[Problem 3.5]{ilic}}]\label{prob:ilic}
+\textup{(1)} Determine $\inf R(G)/|V(G)|$ over all connected claw-free graphs $G$ (here and throughout, the domain excludes the one-vertex graph).
+\textup{(2)} Does $R(L(F))>|E(F)|/4$ hold for every connected simple graph $F$ with at least two edges?
+\end{problem}
+
+\subsection{Main results}
+
+\begin{theorem}\label{thm:main}
+Every connected claw-free graph $G$ of order $n\ge2$ satisfies $\Rp(G)>2n/9$. Consequently $H(G)>2n/9$ and $R(G)>2n/9$.
+\end{theorem}
+
+\begin{theorem}\label{thm:sharp}
+For every $\varepsilon>0$ there is a connected simple bipartite graph $F$ with $|E(F)|\ge2$ such that $R(L(F))<(2/9+\varepsilon)|E(F)|$.
+\end{theorem}
+
+\begin{corollary}\label{cor:inf}
+Let $I\in\{R,H,\Rp\}$. Over connected claw-free graphs of order at least $2$, and also over line graphs of connected simple (bipartite) graphs with at least two edges,
+\[
+\inf \frac{I(G)}{|V(G)|}=\frac29 ,
+\]
+and the infimum is not attained. In particular the answer to Problem~\ref{prob:ilic}\textup{(1)} is $2/9$, and the harmonic and modified Randi\'c analogues have the same answer.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:main} gives $I(G)/|V(G)|\ge \Rp(G)/|V(G)|>2/9$ for every graph in either class, which also excludes attainment. Line graphs of connected graphs with at least two edges are connected claw-free graphs with $|V(L(F))|=|E(F)|$, so Theorem~\ref{thm:sharp} and~\eqref{eq:chain} give $I(L(F))/|E(F)|\le R(L(F))/|E(F)|<2/9+\varepsilon$.
+\end{proof}
+
+Theorem~\ref{thm:qtwo} in Section~\ref{sec:qtwo} answers Problem~\ref{prob:ilic}(2) negatively with an explicit graph; Theorem~\ref{thm:sharp} gives the optimal asymptotic version.
+
+\subsection{Relation to other work and chronology}\label{sec:priority}
+
+We state the chronology from public records only. Git commit times are metadata recorded by the committing party; we have not independently verified the times at which repositories became publicly visible, and no inference of dependence is drawn in either direction.
+
+\begin{itemize}
+\item Ili\'c's preprint~\cite{ilic} (v1) was submitted on 3 December 2026, 02:55:36 UTC.
+\item The negative answer to Problem~\ref{prob:ilic}(2) in Section~\ref{sec:qtwo} was publicly committed in the note labelled version~1.0.0 of~\cite{m01}, with recorded commit times 13:45:00, 13:46:27 and 13:53:35 UTC on 4 December 2026 (README, source and PDF, respectively).
+\item Phal and Gemini~\cite{phal} released a repository and manuscript whose first recorded commit is at 14:47:57 UTC on 4 December 2026. As stated there, it contains: a different simple bipartite counterexample for Problem~\ref{prob:ilic}(2); the strict bound $\Rp(G)>\frac29|V(G)|$ for isolate-free graphs admitting a Krausz $(2,1)$-clique cover, i.e.\ line graphs of loopless multigraphs; multi-level bipartite cascades showing that $2/9$ is the exact infimum on those classes and an upper bound over all claw-free graphs; and sharp $1/4$ results for roots of minimum degree at least two, trees and unicyclic graphs. It is accompanied by a Lean formalization that we have inspected at the source level but not compiled. That manuscript explicitly leaves the lower bound for arbitrary (non-line) claw-free graphs open.
+\item The cascade of Section~\ref{sec:cascade} was derived independently by the present author on 4 December 2026, but was not made public before~\cite{phal}. We therefore credit~\cite{phal} as the earliest public source identified in our searches of the cascade upper bound and of the sharp $2/9$ bound on line graphs; Section~\ref{sec:cascade} is included to keep this paper self-contained.
+\item The unrestricted proof of Theorem~\ref{thm:main} was subsequently publicly committed in Track X01 M04 R02 in~\cite{m01} (commit \texttt{37709345548178fd7e92ea56332d23106b7447f4}). No competing unrestricted proof was identified in the searches performed, but the search coverage is incomplete.
+\end{itemize}
+
+Our principal contribution in this paper is Theorem~\ref{thm:main}, the matching lower bound for \emph{all} connected claw-free graphs, which settles Problem~\ref{prob:ilic}(1). Section~\ref{sec:altproof} gives an alternative proof of the line-graph case; it is weaker in scope than the Krausz-cover theorem claimed in~\cite{phal} and is offered only as a different argument.
+
+\section{A weighted Mantel inequality}
+
+\begin{lemma}\label{lem:mantel}
+Let $\Gamma$ be a triangle-free graph and $w\colon V(\Gamma)\to[0,\infty)$ with $\sum_x w_x=p$. Then $\sum_{xy\in E(\Gamma)} w_xw_y\le p^2/4$.
+\end{lemma}
+
+\begin{proof}
+If $p=0$ the claim is immediate; otherwise the left side is a continuous function on the compact set of weight vectors with sum $p$; among its maximizers choose one with the smallest support. If the support contained two non-adjacent vertices $x,y$, then with $w_x+w_y$ fixed the objective would be affine in $w_x$ (there is no term $w_xw_y$), so moving all of the weight of one of them to the other would not decrease it while shrinking the support. Hence the support is a clique of $\Gamma$, of size at most two. For a singleton support the value is zero; for two vertices the value is $w_xw_y\le p^2/4$ by the AM--GM inequality.
+\end{proof}
+
+\begin{corollary}\label{cor:nbhd}
+Let $J$ be a graph with independence number at most two and $w\ge0$ with $\sum_x w_x=p$. Then
+\[
+\sum_{xy\in E(J)}w_xw_y\ \ge\ \frac{p^2-\sum_x w_x^2}{2}-\frac{p^2}{4}.
+\]
+\end{corollary}
+
+\begin{proof}
+The complement of $J$ is triangle-free. The sum over all unordered pairs is $(p^2-\sum w_x^2)/2$; subtract the bound of Lemma~\ref{lem:mantel} for the pairs that are edges of the complement.
+\end{proof}
+
+In a claw-free graph every neighbourhood $N(v)$ induces a graph of independence number at most two.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+For $2\le n\le3$ the connected claw-free graphs are $K_2$, $P_3$ and $K_3$, with $\Rp=1,1,3/2$, each larger than $2n/9$. Assume $n\ge4$.
+
+\paragraph{Leaves and supports.} Let $L$ be the set of leaves (vertices of degree one). No two leaves are adjacent, since otherwise $G=K_2$. No vertex $s$ has two leaf neighbours: if it had a further neighbour, the three would be pairwise non-adjacent and form an induced claw with centre $s$; otherwise $G=P_3$. A neighbour of a leaf is not itself a leaf. Hence the leaves are matched to distinct \emph{support} vertices; let $S$ be the set of supports, $\ell=|L|=|S|$, let $K=G-L$ be the induced graph on the $h=n-\ell$ non-leaves, and let $O=V(K)\setminus S$. Every non-leaf has degree at least two in $G$ and loses at most one neighbour in $K$, so $K$ has no isolated vertices.
+
+For $s\in S$, any two neighbours of $s$ in $K$ are adjacent, since otherwise together with the leaf at $s$ they would form a claw; thus the closed neighbourhood $N_K[s]$ is a clique. For $o\in O$, the vertex $o$ has no leaf neighbour, so $N_K(o)=N_G(o)$ induces a graph of independence number at most two.
+
+\paragraph{Weights.} For $x\in V(K)$ let $b_x=|N_K[x]|=d_K(x)+1$ and $w_x=1/b_x$. Then
+\begin{equation}\label{eq:b}
+b_s=d_G(s)\ (s\in S),\qquad b_o=d_G(o)+1\ge3\ (o\in O),
+\end{equation}
+so in particular $b_x\ge d_G(x)$ for all $x\in V(K)$ and $0<w_o\le 1/3$. For $v\in V(K)$ put
+\[
+p_v=\sum_{x\in N_K[v]}w_x,\qquad D_v=\sum_{x\in N_K[v]}w_x^2,\qquad E_v=\sum_{\substack{xy\in E(K)\\ x,y\in N_K[v]}}w_xw_y .
+\]
+Since $x\in N_K[v]$ if and only if $v\in N_K[x]$, and $|N_K[x]|=b_x$,
+\begin{equation}\label{eq:counts}
+\sum_{v\in V(K)}p_v=\sum_x b_xw_x=h,\qquad \sum_{v\in V(K)}D_v=\sum_x b_xw_x^2=\sum_x w_x .
+\end{equation}
+
+\paragraph{Charging.} An edge $xy$ of $K$ occurs in $E_v$ exactly for $v\in N_K[x]\cap N_K[y]$ (including $v=x$ and $v=y$); there are at most $\min\{b_x,b_y\}$ such $v$. Its total charge is therefore at most $\min\{b_x,b_y\}/(b_xb_y)=1/\max\{b_x,b_y\}\le 1/\max\{d_G(x),d_G(y)\}$ by~\eqref{eq:b}. The edge joining a leaf to its support $s$ has weight $1/d_G(s)=w_s$. As $E(G)$ is the disjoint union of $E(K)$ and the leaf edges,
+\begin{equation}\label{eq:charge}
+\Rp(G)\ \ge\ \sum_{v\in V(K)}E_v+\sum_{s\in S}w_s .
+\end{equation}
+If $\ell=0$ then $b_x=d_G(x)+1$ for every vertex and each charge is strictly smaller than the weight of its edge; since $G$ has an edge, \eqref{eq:charge} is then strict.
+
+\paragraph{Local bounds.} For $s\in S$, all pairs in $N_K[s]$ are edges, so
+\begin{equation}\label{eq:support}
+E_s=\frac{p_s^2-D_s}{2}=\frac23p_s-\frac29-\frac{D_s}{2}+\frac12\Bigl(p_s-\frac23\Bigr)^2 .
+\end{equation}
+For $o\in O$, every non-adjacent pair in $N_K[o]$ lies in $N_G(o)$, whose weights sum to $p_o-w_o$. Applying Lemma~\ref{lem:mantel} to the complement of $G[N_G(o)]$,
+\begin{equation}\label{eq:other}
+E_o\ \ge\ \frac{p_o^2-D_o}{2}-\frac{(p_o-w_o)^2}{4}
+=\frac23(p_o+w_o)-\frac49-\frac{w_o^2}{2}-\frac{D_o}{2}+\frac14\Bigl(p_o+w_o-\frac43\Bigr)^2 .
+\end{equation}
+Both identities are verified by expanding the squares.
+
+\paragraph{Summation.} Add~\eqref{eq:support} over $S$ and~\eqref{eq:other} over $O$, insert into~\eqref{eq:charge} and use~\eqref{eq:counts}. The linear and constant terms give $\frac23h-\frac29\ell-\frac49(h-\ell)=\frac29(h+\ell)=\frac29n$; collecting the remaining terms,
+\begin{equation}\label{eq:final}
+\Rp(G)\ \ge\ \frac{2n}{9}+\frac12\sum_{s\in S}w_s+\sum_{o\in O}\frac{w_o(1-3w_o)}{6}
++\frac12\sum_{s\in S}\Bigl(p_s-\frac23\Bigr)^2+\frac14\sum_{o\in O}\Bigl(p_o+w_o-\frac43\Bigr)^2 .
+\end{equation}
+Every term after $2n/9$ is non-negative because $w_o\le1/3$. If $\ell>0$ the first sum is positive; if $\ell=0$ the inequality~\eqref{eq:charge} is strict. In both cases $\Rp(G)>2n/9$, and~\eqref{eq:chain} gives the bounds for $H$ and $R$. \qed
+
+\begin{remark}
+For a sequence with $\Rp(G)/n\to 2/9$, each of the four nonnegative correction sums in~\eqref{eq:final}, divided by $n$, tends to zero. The two additional nonnegative residuals from~\eqref{eq:charge} and~\eqref{eq:other}, namely
+\[
+ A=\Rp(G)-\sum_{v\in V(K)}E_v-\sum_{s\in S}w_s,\qquad
+ B=\sum_{o\in O}\left[E_o-\frac{p_o^2-D_o}{2}+\frac{(p_o-w_o)^2}{4}\right],
+\]
+also satisfy $A/n,B/n\to0$. Conversely, the vanishing of all six normalized terms is sufficient, since their sum is exactly $\Rp(G)/n-2/9$. These are aggregate weighted conditions, not pointwise restrictions on all vertices or unweighted assertions about almost every edge. The cascades of Section~\ref{sec:cascade} satisfy them in the limiting regime.
+\end{remark}
+
+\section{Line graphs of simple graphs: a negative answer to Problem~\ref{prob:ilic}(2)}\label{sec:qtwo}
+
+For positive integers $k,s,r$ let $F=F(k,s,r)$ be obtained from $K_{k,s}$, with parts $A$ ($|A|=k$) and $B$ ($|B|=s$), by attaching at every vertex of $B$ exactly $r$ paths $v\,y\,z$ of length two on new vertices. It is a direct adaptation of~\cite[Construction 3.1, Remark 3.4(a)]{ilic} in which the $k$ parallel edges are replaced by edges from $k$ distinct hubs. The degrees in $F$ are $s$, $k+r$, $2$, $1$. With $t=sk$ the vertices of $L(F)$ are $t$ core vertices of degree $a=s+k+r-2$, $sr$ inner-arm vertices of degree $b=k+r$ and $sr$ outer-arm vertices of degree~$1$; $|E(F)|=s(k+2r)$. Counting adjacent pairs of edges at their unique common end gives $k\binom s2+s\binom k2$ core--core, $s\binom r2$ inner--inner, $skr$ core--inner and $sr$ inner--outer pairs, so
+\begin{equation}\label{eq:m01}
+\frac{R(L(F))}{t}=\frac{s+k-2}{2a}+\frac{r(r-1)}{2kb}+\frac{r}{\sqrt{ab}}+\frac{r}{k\sqrt b}.
+\end{equation}
+
+\begin{theorem}[{\cite{m01}}]\label{thm:qtwo}
+For $(k,s,r)=(576,329474,1728)$ the connected simple bipartite graph $F$ satisfies
+\[
+\frac{R(L(F))}{|E(F)|}=\frac{2683}{10752}=\frac14-\frac{5}{10752}<\frac14 .
+\]
+Moreover, $F(k,k^2-4k+2,3k)$ is a counterexample for every integer $k\ge546$.
+\end{theorem}
+
+\begin{proof}
+Here $a=576^2$, $b=48^2$, and the four terms of~\eqref{eq:m01} are $\frac12-\frac1{384}$, $\frac98-\frac1{1536}$, $\frac1{16}$, $\frac1{16}$; their sum is $\frac{2683}{1536}$, and $|E(F)|/t=7$. For the family, $a=k^2$, $b=4k$ and $R(L(F))/t=\frac{13}{8}+\frac3{\sqrt k}-\frac{15}{8k}$, which is below $\frac74$ if and only if $24\sqrt k<k+15$, i.e.\ $k^2-546k+225>0$, true for all integers $k\ge546$.
+\end{proof}
+
+The witness has $1\,138\,992\,194$ vertices and $1\,328\,439\,168$ edges. With $r=\lceil ck\rceil$, $s=k^2$ and $k\to\infty$ the ratio tends to $\frac{c^2+c+1}{2(c+1)(2c+1)}$, minimized at $c=1+\sqrt3$ with value $\sqrt3-\frac32$, recovering Ili\'c's constant within simple bipartite roots. Section~\ref{sec:cascade} improves this to the optimal $2/9$.
+
+\section{The cascade: proof of Theorem~\ref{thm:sharp}}\label{sec:cascade}
+
+\emph{Credit.} An equivalent multi-level cascade with an explicit rate, $R(L(F_{m,B}))/|E|<\frac29+\frac1{18(3\cdot2^m-1)}+\frac2{\sqrt B}$, is publicly documented in~\cite{phal}, the earliest public source identified in our searches. The following realization was found independently and is included for completeness.
+
+Fix integers $M\ge2$ and $L\ge1$. Take a rooted tree of \emph{groups} at levels $0,\dots,L$; a group at level $i$ consists of $q_i=M^{L+1-i}$ independent vertices. The single root group has $M^2$ child groups, and every group at level $1\le i<L$ has $2M^2$ child groups. Join each group completely to each of its child groups. At every vertex of level $L$ attach $2M^2$ paths of length two on new vertices. The resulting graph $F_{M,L}$ is connected, simple and bipartite.
+
+Root vertices have degree $D_0=M^{L+2}$. A vertex at level $i\ge1$ has $p_i=q_{i-1}=M^{L+2-i}$ parents and $2p_i$ children (inner arms when $i=L$), so $D_i=3p_i$. Let $E_i$ be the number of edges between levels $i$ and $i+1$ ($0\le i<L$), $E_L$ the number of inner-arm and $E_{L+1}$ the number of outer-arm edges. Then $E_0=M^{2L+3}$, $E_i=2E_{i-1}$ for $1\le i\le L$, $E_{L+1}=E_L$, so $|E(F_{M,L})|=(3\cdot2^L-1)E_0$. In $L(F_{M,L})$ these classes have degrees $a_i=D_i+D_{i+1}-2$ ($i<L$), $a_L=D_L$ and $a_{L+1}=1$. Counting adjacent pairs at their common ends (root vertices; level-$i$ vertices with $N_i=E_{i-1}/p_i$; arm middles) gives
+\[
+\frac{R(L(F_{M,L}))}{E_0}=\frac{D_0-1}{2a_0}+\sum_{i=1}^{L}\Bigl[\frac{2^{i-1}(p_i-1)}{2a_{i-1}}+\frac{2^i(2p_i-1)}{2a_i}+\frac{2^ip_i}{\sqrt{a_{i-1}a_i}}\Bigr]+\frac{2^L}{\sqrt{a_L}} .
+\]
+For fixed $L$ and $M\to\infty$, the first term tends to $\frac12$, the incoming terms are $O(1/M)$, the mixed terms are $O(M^{-1/2})$, the outgoing terms tend to $2^i/3$ and the last term is $O(1/M)$. Therefore
+\[
+\lim_{M\to\infty}\frac{R(L(F_{M,L}))}{|E(F_{M,L})|}=\frac{4\cdot2^L-1}{6(3\cdot2^L-1)}=\frac29+\frac{1}{18(3\cdot2^L-1)} .
+\]
+Given $\varepsilon>0$, choose $L$ with $\frac1{18(3\cdot2^L-1)}<\varepsilon/2$ and then $M$ large; this proves Theorem~\ref{thm:sharp}. For example, $(M,L)=(10000,2)$ gives a certified ratio below $0.2296<\sqrt3-\frac32$ (using integer square-root bounds); this graph has about $1.1\times10^{29}$ edges and is never built.
+
+\section{An alternative proof for line graphs of simple graphs}\label{sec:altproof}
+
+Theorem~\ref{thm:main} already implies $\Rp(L(F))>\frac29|E(F)|$ for every connected simple graph $F$ with at least two edges. We record a different, independent argument for this special case. It is narrower than the Krausz-cover theorem of~\cite{phal}, whose proof uses a sorted-star discharging, and it does not extend to multigraphs as written.
+
+\begin{proposition}\label{prop:alt}
+For every connected simple graph $F$ with $m\ge2$ edges, $\Rp(L(F))>2m/9$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+For an edge $e=uv$ write $a_e=d(u)+d(v)-2$. Since adjacent edges share exactly one end, $\Rp(L(F))=\sum_vW_v$ with $W_v=\sum_{\{e,f\}\ni v}1/\max\{a_e,a_f\}$. Put $Q_v=\sum_{e\ni v}(d(v)-1)/a_e$; then $\sum_vQ_v=m$. At a non-leaf $v$ of degree $d$ with $l$ leaf neighbours set $z_e=\min\{1,d/a_e\}$ and $T=\sum_{e\ni v}z_e$. Then $Q_v=((d-1)T+l)/d$ and $1/\max\{a_e,a_f\}\ge z_ez_f/d$, so $W_v\ge(T^2-T)/(2d)$, and
+\[
+\frac{T^2-T}{2d}-\Bigl(\frac23Q_v-\frac29(d+l)\Bigr)=\frac{(3T-2d)^2+3T+(4d-12)l}{18d}>0
+\]
+whenever $d\ge3$ or $l=0$, since $T>0$. For $d=2,l=1$ the other neighbour has degree $D\ge2$; then $W_v=1/D$, $Q_v=1+1/D$ and $(2/3)Q_v-(2/9)(d+l)=2/(3D)<W_v$. For $d=2,l=2$, $F=P_3$, $W_v=1$ and $Q_v=2$, so the same inequality is strict ($1>4/9$). Each leaf has exactly one nonleaf neighbour. Summing over non-leaves and using $\sum_{v:\,d(v)\ge2}(d(v)+l_v)=2m$ gives $\Rp(L(F))>\frac23m-\frac49m=\frac29m$.
+\end{proof}
+
+\section{Open problems}
+
+\begin{problem}[$K_{1,r}$-free graphs]
+For $r\ge4$ determine $c_r=\inf \Rp(G)/|V(G)|$ (and the analogues for $H$ and $R$) over connected graphs of order at least two with no induced $K_{1,r}$. What is the exact value of each infimum?
+\end{problem}
+Theorem~\ref{thm:main} gives $c_3=2/9$. For $K_{1,r}$-free graphs every neighbourhood has independence number at most $r-1$, so the complement of a neighbourhood is $K_r$-free and Lemma~\ref{lem:mantel} is replaced by the Motzkin--Straus inequality~\cite{ms}. A vertex with a nonleaf neighbour may now carry up to $r-2$ leaves (the stars with at most $r-1$ leaves are separate cases), and supports no longer necessarily have clique neighbourhoods, so both the leaf reduction and the tangent constants must change. We have not determined $c_r$ for any $r\ge4$.
+
+\begin{problem}
+Characterize the sequences of connected claw-free graphs with $\Rp(G)/|V(G)|\to2/9$ (equivalently, those for which the four correction sums in~\eqref{eq:final} and both residuals $A,B$, each normalized by order, tend to zero), and determine the rate at which $2/9$ can be approached as a function of $|V(G)|$.
+\end{problem}
+
+\begin{problem}[{also posed in~\cite{phal}}]
+Determine the minimum order and size of a connected simple graph $F$ with $R(L(F))\le|E(F)|/4$.
+\end{problem}
+
+Zhang and Wu~\cite{zw} proposed six conjectures. According to~\cite{ilic}, three of them are settled there, and their harmonic tree conjecture was proved in~\cite{www}. We have not examined the status of the remaining ones, including the bound normalized by the order of the root graph; the witness of Theorem~\ref{thm:qtwo} does not violate it.
+
+\section*{Declarations}
+
+\paragraph{Use of AI.} Large language models assisted in developing the constructions, proofs, exact checks and this manuscript. Claude (Anthropic) independently refereed each result. All arguments above are analytical; computer checks in exact rational arithmetic were used only as supplementary tests.
+
+\paragraph{Status.} This is a preliminary preprint. Human expert review is pending. The priority statements in Section~\ref{sec:priority} reflect searches made on 4 December 2026 and are not a claim of exhaustive coverage.
+
+\paragraph{Data.} Supplemental standard-library Python verification scripts for the M01 witness and the unrestricted M04 proof are available in the public repository~\cite{m01}; the companion archive also includes a rational upper-bound certificate for the finite cascade example. These checks are not assumptions of the proof.
+
+\begin{thebibliography}{9}
+\bibitem{ilic} A.~Ili\'c, \emph{A sharp lower bound for line graphs and counterexamples to two claw-free Randi\'c conjectures}, arXiv:2612.04870v1 [math.CO] (2026). \url{https://arxiv.org/abs/2612.04870}
+\bibitem{zw} J.~Zhang and B.~Wu, \emph{Randi\'c index of a line graph}, Axioms \textbf{11} (2022) 210. \url{https://doi.org/10.3390/axioms11050210}
+\bibitem{www} T.~Wang, B.~Wu and T.~Wang, \emph{Harmonic index of a line graph}, Discrete Appl.\ Math.\ \textbf{325} (2023) 284--296. \url{https://doi.org/10.1016/j.dam.2022.10.021}
+\bibitem{phal} S.~M.~Phal (with Gemini, Google DeepMind, credited in the source), \emph{The sharp $2/9$ Randi\'c bound for line graphs and simple bipartite counterexamples to the $1/4$ problem}, manuscript and Lean formalization, GitHub repository \url{https://github.com/shubhamphal/arxiv-2612-04870}, first commit 1881a99 (4 December 2026, 14:47:57 UTC); accessed 4 December 2026.
+\bibitem{m01} codebydaksh, \emph{A counterexample to the quarter-order Randi\'c bound for simple line graphs}, preliminary research note v1.0.0, \url{https://github.com/codebydaksh/randic-simple-line-graphs} (4 December 2026).
+\bibitem{ms} T.~S.~Motzkin and E.~G.~Straus, \emph{Maxima for graphs and a new proof of a theorem of Tur\'an}, Canad.\ J.\ Math.\ \textbf{17} (1965) 533--540.
+\bibitem{dls} Z.~Dvo\v{r}\'ak, B.~Lidick\'y and R.~\v{S}krekovski, \emph{Randi\'c index and the diameter of a graph}, European J.\ Combin.\ \textbf{32} (2011) 434--442.
+\end{thebibliography}
+
+\end{document}
