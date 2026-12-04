@@ -1,0 +1,13 @@
+direct edge-pair check 1 2 3 PASS
+direct edge-pair check 2 3 6 PASS
+direct edge-pair check 3 5 9 PASS
+direct edge-pair check 2 4 5 PASS
+root order 1138992194 root size 1328439168 line edge counts {(0, 0): 31317763608576, (1, 1): 491617380672, (0, 1): 327934697472, (1, 2): 569331072}
+R 1325968113/4 R/m 2683/10752 strict margin m/4-R 2471055/4
+PASS: all exact checks
+Cascade edges: 110000000000000000000000000000
+Exact rational upper bound: 2842443639151127994851195804630613368434554255389557134845364104287826732070532461807065538685956511869975841/12383045405258075496429955523471166925322270794836554287388070528572269246508061289041569946913289862350000000
+PASS: R/m < 0.2296 < 0.23 < sqrt(3)-3/2
+Labelled connected claw-free graphs n<=6: 11270 PASS; min observed 1/3
+Structured leaf-support, cycle and W5 blow-up checks: 45 PASS
+ALL PASS; tests only, theorem is analytic
