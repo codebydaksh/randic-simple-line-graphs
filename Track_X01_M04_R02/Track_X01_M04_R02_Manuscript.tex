@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=27mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks,pdfauthor={codebydaksh}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -16,8 +16,8 @@ We prove that every finite connected simple claw-free graph $G$ of order $n\ge2$
 \section{Introduction}
 For a finite simple graph $G$ without isolated vertices write
 \[
- R'(G)=\sum_{xy\in E(G)}\frac1{\max(d(x),d(y))},\quad
- H(G)=\sum_{xy\in E(G)}\frac2{d(x)+d(y)},\quad
+ R'(G)=\sum_{xy\in E(G)}\frac1{\max(d(x),d(y))},\;
+ H(G)=\sum_{xy\in E(G)}\frac2{d(x)+d(y)},\;
  R(G)=\sum_{xy\in E(G)}\frac1{\sqrt{d(x)d(y)}}.
 \]
 Here $d(x)=d_G(x)$. The pointwise inequalities
@@ -119,7 +119,7 @@ On the class of finite connected simple claw-free graphs of order $n\ge2$,
 None of the three infima is attained. The same infima hold on line graphs of connected simple bipartite roots with at least two edges.
 \end{theorem}
 The first question of Ili\'c's Problem 3.5 is therefore answered. The second question was addressed in the earlier Track X01 M01 note \cite{m01}.
-\section*{Reproducibility, attribution and status}
+\clearpage\section*{Reproducibility, attribution and status}
 The proofs are analytic. Supplemental exact-rational checks reproduce the closed-neighbourhood inequalities on labelled graphs of order at most six and targeted structured graphs; they are not premises. ChatGPT assisted with the proof, construction, code and drafting; Claude independently re-derived and reviewed the argument and checked additional examples. This is a preliminary AI-assisted research note pending human review. Priority searches are incomplete, and no claim of first discovery is made. Phal's restricted result and overlapping cascade are explicitly credited; the unrestricted argument does not use his theorem.
 \begin{thebibliography}{9}
 \bibitem{zw} J. Zhang and B. Wu, \emph{Randi\'c Index of a Line Graph}, Axioms 11(5), 210 (2022). \url{https://doi.org/10.3390/axioms11050210}.
