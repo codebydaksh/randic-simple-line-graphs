@@ -19,3 +19,7 @@ Run `python3 verify.py` (no external dependencies). The huge witness is encoded 
 The proof passed an independent AI review and exact replay; human review and full priority clearance are pending. The public note is not peer-reviewed. ChatGPT assisted with construction, proof, code and drafting; Claude independently checked the proof and suggested a sharper family threshold. Credit Ilić's Construction 3.1 and Remark 3.4(a,b), and Zhang and Wu's 2022 antecedent. No priority guarantee is made. Private referee correspondence is not included.
 
 Suggested citation: codebydaksh (2026), *A Counterexample to the Quarter-Order Randić Bound for Simple Line Graphs*, preliminary research note, v1.0.0, 4 December 2026.
+
+## Follow-up: Track X01 M04 R02 (4 December 2026)
+
+[The Sharp Randić Bound for Connected Claw-Free Graphs](Track_X01_M04_R02/Track_X01_M04_R02_README.md) gives the unrestricted strict bound R′(G) > 2|V(G)|/9 and exact infima 2/9 for all three indices, addressing Problem 3.5(1). Preliminary AI-reviewed research note; human review and comprehensive priority clearance pending. The M01 manuscript and reproducibility files are unchanged.
