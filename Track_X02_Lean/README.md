@@ -23,3 +23,5 @@ Please credit codebydaksh and link to https://github.com/codebydaksh/randic-simp
 ## Endpoint and sharpness lemmas
 
 EndpointCascade.lean proves the support-neighbour adjacency lemma for claw-free graphs and the outer limit of the explicit fixed-depth expression. These were checked after archive revision 0.2.1. They are intermediate results toward the endpoint and the cascade theorem. Build this module with `lake build +EndpointCascade:olean`.
+
+LeafAndCascade.lean verifies the strict claw-free bound at minimum degree two, the weighted support-clique identity, the affine block identification over prime-power residue rings, and the two-stage witness conditional on graph-level fixed-depth convergence. Build with `lake build +LeafAndCascade:olean`.

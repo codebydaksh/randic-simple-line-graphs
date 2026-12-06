@@ -1,6 +1,6 @@
 name = "x02"
 version = "0.2.0"
-defaultTargets = ["GlobalBound", "EndpointCascade"]
+defaultTargets = ["LeafAndCascade"]
 
 [[require]]
 name = "mathlib"
@@ -24,3 +24,6 @@ name = "GlobalBound"
 
 [[lean_lib]]
 name = "EndpointCascade"
+
+[[lean_lib]]
+name = "LeafAndCascade"

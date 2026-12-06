@@ -1,0 +1,35 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+LeafAndCascade.lean:57:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+LeafAndCascade.lean:57:15: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LeafAndCascade.lean:69:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+LeafAndCascade.lean:69:15: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LeafAndCascade.lean:69:19: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LeafAndCascade.lean:119:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+LeafAndCascade.lean:119:6: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LeafAndCascade.lean:165:2: warning: Try this: 
+  letI╠╡
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'X02.EndpointSteps.support_edge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.EndpointSteps.claw_free_min_degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.EndpointSteps.affine_block_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.EndpointSteps.two_stage_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
