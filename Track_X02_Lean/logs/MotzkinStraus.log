@@ -1,0 +1,31 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+MotzkinStraus.lean:20:8: warning: automatically included section variable(s) unused in theorem `_private.MotzkinStraus.0.X02.MotzkinStraus.entry_symm`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MotzkinStraus.lean:27:8: warning: automatically included section variable(s) unused in theorem `_private.MotzkinStraus.0.X02.MotzkinStraus.row`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MotzkinStraus.lean:44:8: warning: automatically included section variable(s) unused in theorem `_private.MotzkinStraus.0.X02.MotzkinStraus.ordered_congr`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MotzkinStraus.lean:94:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
+MotzkinStraus.lean:105:44: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'X02.MotzkinStraus.weighted_motzkin_straus' depends on axioms: [propext, Classical.choice, Quot.sound]

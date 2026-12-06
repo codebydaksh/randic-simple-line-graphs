@@ -8,6 +8,8 @@ The principal manuscript is the [consolidated preprint, version 0.2](Track_X01_P
 
 On 5 December 2026, codebydaksh published [X02 v0.2 on Zenodo](https://doi.org/10.5281/zenodo.24853015), addressing Problem 2 of X01. The preprint gives the common sharp infimum 2/r² for the three normalized indices on graphs excluding an induced star with r leaves. Its supplement includes eight checked Lean lemmas from the lower-bound argument. Human review and independent review of the sharpness construction remain pending.
 
+On 6 December 2026, the [Lean supplement](Track_X02_Lean/README.md) formalized the full strict modified Randić lower bound for r ≥ 4. The [versioned archive](https://doi.org/10.5281/zenodo.24887235) includes the checked sources and build logs. The r = 3 endpoint and cascade sharpness remain separate formal milestones.
+
 ## Citation
 
 codebydaksh (2026). *The sharp constant 2/9 for Randić-type indices of claw-free graphs*. Version 0.2. Zenodo. https://doi.org/10.5281/zenodo.24841398

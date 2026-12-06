@@ -1,0 +1,23 @@
+name = "x02"
+version = "0.2.0"
+defaultTargets = ["GlobalBound"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "X02"
+
+[[lean_lib]]
+name = "MotzkinStraus"
+
+[[lean_lib]]
+name = "Neighbourhood"
+
+[[lean_lib]]
+name = "ClosedEdge"
+
+[[lean_lib]]
+name = "GlobalBound"

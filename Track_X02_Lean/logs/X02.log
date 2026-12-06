@@ -1,0 +1,70 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+X02.lean:86:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+X02.lean:86:2: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+X02.lean:96:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+X02.lean:96:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+X02.lean:111:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+X02.lean:111:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+X02.lean:127:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+X02.lean:127:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'X02.degree_contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.strict_total_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.closed_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.charge_per_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.square_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.capped_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.middle_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.high_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+All targets up-to-date (9045 jobs).
+ΓÜá [9047/9047] Built X02 (3400s)
+warning: X02.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: X02.lean:86:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: X02.lean:86:2: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: X02.lean:96:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: X02.lean:96:4: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: X02.lean:111:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: X02.lean:111:4: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: X02.lean:127:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: X02.lean:127:4: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: X02.lean:177:0: 'X02.degree_contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X02.lean:178:0: 'X02.strict_total_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X02.lean:185:0: 'X02.closed_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X02.lean:186:0: 'X02.charge_per_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X02.lean:187:0: 'X02.square_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X02.lean:188:0: 'X02.capped_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X02.lean:189:0: 'X02.middle_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X02.lean:190:0: 'X02.high_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9047 jobs).

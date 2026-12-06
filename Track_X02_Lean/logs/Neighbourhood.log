@@ -1,0 +1,18 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Neighbourhood.lean:12:0: warning: automatically included section variable(s) unused in theorem `X02.neighbourhood_complement_clique_bound`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Neighbourhood.lean:59:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+Neighbourhood.lean:59:62: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
+'X02.neighbourhood_complement_clique_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X02.neighbourhood_missing_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
