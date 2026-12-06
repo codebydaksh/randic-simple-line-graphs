@@ -19,3 +19,7 @@ The logs record the successful individual module runs with mathlib commit 56a005
 The manuscript is X02 v0.2, https://doi.org/10.5281/zenodo.24853015. This supplement records subsequent formal verification. The r = 3 endpoint, the connected cascade construction, the limiting upper bound and hence the exact infimum still require separate Lean proofs. The manuscript gives the analytical arguments. Human review and external independent review of sharpness remain pending.
 
 Please credit codebydaksh and link to https://github.com/codebydaksh/randic-simple-line-graphs. Verify file integrity with sha256sum -c SHA256SUMS.txt.
+
+## Endpoint and sharpness lemmas
+
+EndpointCascade.lean proves the support-neighbour adjacency lemma for claw-free graphs and the outer limit of the explicit fixed-depth expression. These were checked after archive revision 0.2.1. They are intermediate results toward the endpoint and the cascade theorem. Build this module with `lake build +EndpointCascade:olean`.
